@@ -2,6 +2,11 @@
 
 An institutional-grade, autonomous financial intelligence platform built with Python, FastAPI, and modular multi-agent orchestration. The system coordinates five specialized AI/quant agents to fetch real-time market data, compute multi-frequency technical indicators, evaluate capital risk profiles, verify factuality against official filings, and synthesize clear investment decisions.
 
+🌐 **Live Web App:** [https://financial-multiagentic-system.vercel.app](https://financial-multiagentic-system.vercel.app)
+- **Stock Analysis:** [https://financial-multiagentic-system.vercel.app/stock-analysis](https://financial-multiagentic-system.vercel.app/stock-analysis)
+- **Compare Stocks:** [https://financial-multiagentic-system.vercel.app/compare-stocks](https://financial-multiagentic-system.vercel.app/compare-stocks)
+- **Analysis History:** [https://financial-multiagentic-system.vercel.app/analysis-history](https://financial-multiagentic-system.vercel.app/analysis-history)
+
 ---
 
 ## 🌟 Key Features
