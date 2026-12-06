@@ -1,9 +1,21 @@
 """
 Market data fetching using yfinance.
 """
+import os
+import tempfile
 import yfinance as yf
 from typing import Optional, Dict, Any
 from datetime import datetime
+
+# Ensure yfinance cache writes to a writable directory in serverless environments (e.g. Vercel /tmp)
+if os.environ.get("VERCEL") or os.environ.get("AWS_LAMBDA_FUNCTION_NAME"):
+    try:
+        cache_dir = os.path.join(tempfile.gettempdir(), "py-yfinance")
+        os.makedirs(cache_dir, exist_ok=True)
+        if hasattr(yf, "set_tz_cache_location"):
+            yf.set_tz_cache_location(cache_dir)
+    except Exception:
+        pass
 
 
 def fetch_ticker_data(ticker: str, period: str = "6mo", interval: str = "1d") -> Optional[Dict[str, Any]]:
