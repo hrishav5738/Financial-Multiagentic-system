@@ -1,7 +1,15 @@
-yfinance
-pandas
-numpy
-streamlit
-pydantic
-matplotlib
-plotly
+# Core Web Framework & Server
+fastapi>=0.110.0
+uvicorn>=0.28.0
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+
+# Financial Data & Numerical Computing
+yfinance>=0.2.35
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualization & Alternate UI
+streamlit>=1.30.0
+matplotlib>=3.8.0
+plotly>=5.18.0

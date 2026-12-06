@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"outline-variant":"#3d494c","tertiary-container":"#1bbd85","on-primary-fixed":"#001f26","tertiary-fixed-dim":"#4edea3","surface-variant":"#31353e","inverse-primary":"#00687a","on-primary-container":"#00424f","on-error-container":"#ffdad6","surface-container-lowest":"#0a0e16","primary-container":"#06b6d4","on-surface":"#dfe2ee","secondary":"#7bd0ff","surface-container-highest":"#31353e","on-primary-fixed-variant":"#004e5c","error":"#ffb4ab","surface-container-low":"#181c24","on-secondary-container":"#00374d","surface-container-high":"#262a33","on-secondary":"#00354a","primary":"#4cd7f6","outline":"#869397","on-secondary-fixed":"#001e2c","on-error":"#690005","inverse-on-surface":"#2c3039","surface-tint":"#4cd7f6","secondary-fixed-dim":"#7bd0ff","surface":"#0f131c","secondary-container":"#00a6e0","error-container":"#93000a","on-tertiary":"#003824","tertiary-fixed":"#6ffbbe","secondary-fixed":"#c4e7ff","on-primary":"#003640","tertiary":"#4edea3","surface-bright":"#353942","on-secondary-fixed-variant":"#004c69","on-surface-variant":"#bcc9cd","on-tertiary-fixed":"#002113","inverse-surface":"#dfe2ee","background":"#0f131c","on-tertiary-fixed-variant":"#005236","primary-fixed":"#acedff","surface-container":"#1c2028","on-tertiary-container":"#00452e","primary-fixed-dim":"#4cd7f6","on-background":"#dfe2ee","surface-dim":"#0f131c"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"gutter":"0.75rem","margin-desktop":"1.5rem","space-md":"0.75rem","space-lg":"1rem","gutter-desktop":"1rem","space-xs":"0.25rem","space-sm":"0.5rem","margin":"1rem","space-xl":"1.5rem"},fontFamily:{"body-lg":["Inter"],"display-hero-mobile":["Geist"],"data-mono-sm":["JetBrains Mono"],"headline-lg":["Geist"],"body-md":["Inter"],"headline-sm":["Geist"],"body-sm":["Inter"],"data-mono-lg":["JetBrains Mono"],"headline-md":["Geist"],"data-mono-md":["JetBrains Mono"],"label-caps":["JetBrains Mono"],"display-hero":["Geist"]},fontSize:{"body-lg":["15px",{lineHeight:"22px",letterSpacing:"0em",fontWeight:"400"}],"display-hero-mobile":["30px",{lineHeight:"38px",letterSpacing:"-0.02em",fontWeight:"600"}],"data-mono-sm":["11px",{lineHeight:"14px",letterSpacing:"0em",fontWeight:"400"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"body-md":["13px",{lineHeight:"18px",letterSpacing:"0em",fontWeight:"400"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"-0.005em",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"400"}],"data-mono-lg":["18px",{lineHeight:"24px",letterSpacing:"-0.02em",fontWeight:"500"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"data-mono-md":["13px",{lineHeight:"18px",letterSpacing:"-0.01em",fontWeight:"400"}],"label-caps":["10px",{lineHeight:"12px",letterSpacing:"0.08em",fontWeight:"600"}],"display-hero":["40px",{lineHeight:"48px",letterSpacing:"-0.02em",fontWeight:"600"}]}}}};</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center justify-between bg-surface-container-low border-b border-surface-container">
+  <div class="flex items-center gap-2">
+    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-sm shrink-0">
+      <span class="material-symbols-outlined text-[20px]">analytics</span>
+    </div>
+    <span class="font-headline-sm text-headline-sm tracking-tight text-on-surface font-bold leading-tight">Multi Agent<br><span class="text-xs font-semibold text-primary">Stock Analysis System</span></span>
+  </div>
+</div><nav class="flex flex-col gap-space-xs px-space-md py-space-sm mt-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-semibold rounded-lg"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="overview" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-body-md text-body-md">Overview</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm transition-all bg-primary-container text-on-primary-container font-semibold rounded-lg" data-path="stock-analysis" href="#"><span class="material-symbols-outlined text-[18px]">candlestick_chart</span><span class="font-body-md text-body-md">Stock Analysis</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="watchlist" href="#"><span class="material-symbols-outlined text-[18px]">star</span><span class="font-body-md text-body-md">Watchlist</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="compare-stocks" href="#"><span class="material-symbols-outlined text-[18px]">stacked_line_chart</span><span class="font-body-md text-body-md">Compare Stocks</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="ai-research-assistant" href="#"><span class="material-symbols-outlined text-[18px]">psychology</span><span class="font-body-md text-body-md">AI Research Assistant</span><span class="ml-auto font-label-caps text-label-caps px-space-xs py-0.5 rounded bg-secondary-container/20 text-secondary">AGENT</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="analysis-history" href="#"><span class="material-symbols-outlined text-[18px]">history</span><span class="font-body-md text-body-md">Analysis History</span></a></nav></div><div class="flex flex-col bg-surface-container-lowest p-space-md"><div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container-low mb-space-sm"><div class="flex items-center gap-space-sm"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">NYSE / NSE Live</span></div><span class="font-data-mono-sm text-data-mono-sm text-tertiary">24ms</span></div><div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors"><div class="flex items-center gap-space-sm overflow-hidden"><div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-xs shrink-0">AI</div><div class="flex flex-col min-w-0"><span class="font-body-sm text-body-sm text-on-surface font-semibold truncate">AI Core System</span><span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant truncate">Analysis Engine</span></div></div><div class="flex items-center gap-space-xs text-on-surface-variant"><button class="p-space-xs rounded hover:bg-surface-container-highest hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[18px]">settings</span></button></div></div></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 flex items-center justify-between px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-lg flex-1 max-w-2xl"><div class="flex items-center bg-surface-container-low rounded-lg px-space-md py-space-xs w-full max-w-md"><span class="font-data-mono-sm text-data-mono-sm text-primary mr-space-sm">></span><input class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-outline w-full focus:outline-none" placeholder="Search symbol (e.g. TCS.NS, RELIANCE, AAPL, NVDA)..." type="text"/><span class="font-label-caps text-label-caps px-space-xs py-0.5 rounded bg-surface-container-highest text-on-surface-variant shrink-0 ml-space-sm">⌘K</span></div><div class="hidden xl:flex items-center gap-space-xs shrink-0"><span class="font-label-caps text-label-caps text-on-surface-variant uppercase mr-space-xs">Quick:</span><button class="font-data-mono-sm text-data-mono-sm px-space-xs py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" type="button">TCS.NS</button><button class="font-data-mono-sm text-data-mono-sm px-space-xs py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" type="button">AAPL</button><button class="font-data-mono-sm text-data-mono-sm px-space-xs py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface transition-colors" type="button">NVDA</button></div></div><div class="hidden 2xl:flex items-center gap-space-md px-space-md py-1 rounded bg-surface-container-lowest"><div class="flex items-center gap-space-xs font-data-mono-sm text-data-mono-sm"><span class="text-on-surface-variant">S&P 500</span><span class="text-tertiary">+0.42%</span></div><span class="text-surface-variant font-data-mono-sm text-data-mono-sm">|</span><div class="flex items-center gap-space-xs font-data-mono-sm text-data-mono-sm"><span class="text-on-surface-variant">NIFTY 50</span><span class="text-tertiary">+0.68%</span></div><span class="text-surface-variant font-data-mono-sm text-data-mono-sm">|</span><div class="flex items-center gap-space-xs font-data-mono-sm text-data-mono-sm"><span class="text-on-surface-variant">NASDAQ</span><span class="text-tertiary">+0.85%</span></div><span class="text-surface-variant font-data-mono-sm text-data-mono-sm">|</span><div class="flex items-center gap-space-xs font-data-mono-sm text-data-mono-sm"><span class="text-on-surface-variant">VIX 13.4</span><span class="text-error">-2.1%</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-sm py-1 rounded bg-tertiary/10"><span class="h-1.5 w-1.5 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-caps text-label-caps text-tertiary uppercase">MARKET OPEN</span></div><button class="relative p-space-sm rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 h-4 min-w-[1rem] px-1 rounded-full bg-primary font-data-mono-sm text-[10px] text-on-primary-container font-bold flex items-center justify-center">3</span></button><button class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm transition-colors" type="button"><span class="material-symbols-outlined text-[16px]">file_download</span><span>Export</span></button><div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-xs shrink-0">AI</div></div></header><main class="relative pt-16 w-full px-space-lg bg-surface min-h-screen"><div class="flex flex-col w-full pb-16 space-y-space-lg text-on-surface">
+<!-- ================= TOP HERO TICKER & REAL-TIME STATUS BAR ================= -->
+<header class="relative overflow-hidden rounded-xl bg-surface-container p-space-lg shadow-xl">
+<div class="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
+<div class="absolute right-1/3 -bottom-20 h-64 w-64 rounded-full bg-tertiary/10 blur-3xl pointer-events-none"></div>
+<div class="relative flex flex-col gap-space-md lg:flex-row lg:items-center lg:justify-between">
+<!-- Entity ID & Exchange Tags -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="font-headline-lg text-headline-lg font-semibold tracking-tight text-on-surface">TCS.NS</span>
+<span class="font-label-caps text-label-caps px-space-xs py-0.5 rounded bg-surface-container-high text-primary uppercase font-medium tracking-wider">NSE IN</span>
+<span class="font-label-caps text-label-caps px-space-xs py-0.5 rounded bg-surface-container-lowest text-on-surface-variant uppercase">EQ / Large Cap</span>
+<span class="inline-flex items-center gap-1 font-label-caps text-label-caps px-space-xs py-0.5 rounded bg-tertiary-container/20 text-tertiary">
+<span class="h-1.5 w-1.5 rounded-full bg-tertiary animate-pulse"></span>
+            NSE DIRECT TICK L1
+          </span>
+</div>
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="font-medium text-on-surface">Tata Consultancy Services Ltd</span>
+<span>•</span>
+<span>Sector: IT Services & Consulting</span>
+<span>•</span>
+<span>Mkt Cap: <strong class="text-on-surface font-data-mono-sm">₹9.04T</strong> ($108.4B)</span>
+<span>•</span>
+<span>P/E TTM: <strong class="text-on-surface font-data-mono-sm">28.4x</strong></span>
+<span>•</span>
+<span>Div Yield: <strong class="text-on-surface font-data-mono-sm">1.75%</strong></span>
+</div>
+</div>
+<!-- Real-Time Price Callout & 52W Spread -->
+<div class="flex flex-wrap items-center gap-space-lg lg:justify-end">
+<div class="flex flex-col items-start lg:items-end">
+<div class="flex items-baseline gap-space-sm">
+<span class="font-display-hero text-display-hero font-semibold text-on-surface tracking-tight">₹2,472.40</span>
+<div class="flex items-center gap-1 px-space-xs py-1 rounded bg-tertiary-container/20 text-tertiary font-data-mono-md text-data-mono-md font-semibold">
+<span class="material-symbols-outlined text-[16px]">arrow_drop_up</span>
+              +₹38.15 (+1.57%)
+            </div>
+</div>
+<div class="flex items-center gap-space-sm text-on-surface-variant font-data-mono-sm text-data-mono-sm">
+<span>Vol: <strong class="text-on-surface">4.82M</strong> <span class="text-tertiary">(1.2x 30D Avg)</span></span>
+<span>•</span>
+<span>52W: ₹1,980.00 – ₹2,710.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Workspace Ribbon: Horizon, Risk Model, Orchestration CTA -->
+<div class="mt-space-lg pt-space-md bg-surface-container-low rounded-lg p-space-sm flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-md">
+<!-- Symbol Quick Switcher -->
+<div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-1 rounded">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Ticker</span>
+<span class="font-data-mono-sm text-data-mono-sm text-primary font-semibold">TCS.NS</span>
+<span class="material-symbols-outlined text-outline text-[16px]">unfold_more</span>
+</div>
+<!-- Time Horizon Tabs -->
+<div class="flex items-center gap-1 bg-surface-container-lowest p-0.5 rounded">
+<button class="px-space-sm py-1 rounded font-data-mono-sm text-data-mono-sm text-on-surface-variant hover:text-on-surface" type="button">1M</button>
+<button class="px-space-sm py-1 rounded font-data-mono-sm text-data-mono-sm text-on-surface-variant hover:text-on-surface" type="button">3M</button>
+<button class="px-space-sm py-1 rounded font-data-mono-sm text-data-mono-sm bg-primary-container text-on-primary-container font-semibold shadow-sm" type="button">6M</button>
+<button class="px-space-sm py-1 rounded font-data-mono-sm text-data-mono-sm text-on-surface-variant hover:text-on-surface" type="button">1Y</button>
+<button class="px-space-sm py-1 rounded font-data-mono-sm text-data-mono-sm text-on-surface-variant hover:text-on-surface" type="button">2Y</button>
+<button class="px-space-sm py-1 rounded font-data-mono-sm text-data-mono-sm text-on-surface-variant hover:text-on-surface" type="button">5Y</button>
+<button class="px-space-sm py-1 rounded font-data-mono-sm text-data-mono-sm text-on-surface-variant hover:text-on-surface" type="button">MAX</button>
+</div>
+<!-- Risk Preference Selector -->
+<div class="flex items-center gap-space-xs bg-surface-container px-space-sm py-1 rounded">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">shield</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Risk Profile:</span>
+<span class="font-body-sm text-body-sm font-medium text-secondary">Balanced / Medium</span>
+<span class="material-symbols-outlined text-[14px] text-outline">expand_more</span>
+</div>
+</div>
+<!-- Execution Agent Pipeline Action & Cache Freshness -->
+<div class="flex items-center gap-space-md">
+<div class="hidden sm:flex items-center gap-1.5 text-on-surface-variant font-data-mono-sm text-data-mono-sm">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check_circle</span>
+<span>Grounded Tick: 4m ago</span>
+</div>
+<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded bg-primary text-on-primary-fixed font-headline-sm text-body-md font-semibold hover:bg-secondary transition-all shadow-md active:scale-95" id="rerun-btn" type="button">
+<span class="material-symbols-outlined text-[16px]" id="rerun-icon">sync</span>
+<span>Re-run AI Analysis</span>
+</button>
+</div>
+</div>
+</header>
+<!-- ================= INSTITUTIONAL 4-METRIC TOP BENTO TILES ================= -->
+<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- Tile 1: Intraday Dynamics -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-container p-space-md shadow-md">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Intraday Execution Range</span>
+<span class="material-symbols-outlined text-[18px] text-primary">ssid_chart</span>
+</div>
+<div class="my-space-sm">
+<div class="flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg font-semibold text-on-surface">₹2,472.40</span>
+<span class="font-data-mono-sm text-data-mono-sm text-tertiary">+1.57%</span>
+</div>
+<!-- High-Low Range Bar -->
+<div class="mt-space-xs space-y-1">
+<div class="flex justify-between font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+<span>L: ₹2,441.10</span>
+<span class="text-secondary">VWAP: ₹2,465.30</span>
+<span>H: ₹2,488.00</span>
+</div>
+<div class="relative h-1.5 w-full rounded-full bg-surface-container-highest overflow-hidden">
+<div class="absolute left-0 top-0 h-full bg-gradient-to-r from-secondary to-primary" style="width: 71%;"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+<span>Spread: <strong class="text-on-surface">₹0.05</strong></span>
+<span>Order Depth: <strong class="text-tertiary">63% Bid Bias</strong></span>
+</div>
+</div>
+<!-- Tile 2: Market Trend & Momentum Conviction -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-container p-space-md shadow-md">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Quantitative Macro Trend</span>
+<span class="font-label-caps text-label-caps px-space-xs py-0.5 rounded bg-tertiary-container/20 text-tertiary font-bold tracking-widest">BULLISH</span>
+</div>
+<div class="my-space-sm flex items-center justify-between">
+<div>
+<span class="font-display-hero text-headline-lg font-semibold text-tertiary tracking-tight">88.4%</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Multi-frame Conviction</p>
+</div>
+<!-- Radial Mini Gauge SVG -->
+<div class="relative h-14 w-14 shrink-0 flex items-center justify-center">
+<svg class="h-14 w-14 -rotate-90" viewbox="0 0 40 40">
+<circle class="text-surface-container-highest" cx="20" cy="20" fill="transparent" r="16" stroke="currentColor" stroke-width="3"></circle>
+<circle class="text-tertiary" cx="20" cy="20" fill="transparent" r="16" stroke="currentColor" stroke-dasharray="100" stroke-dashoffset="11.6" stroke-linecap="round" stroke-width="3"></circle>
+</svg>
+<span class="material-symbols-outlined absolute text-[20px] text-tertiary">trending_up</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs text-on-surface-variant font-data-mono-sm text-data-mono-sm">
+<span class="material-symbols-outlined text-[14px] text-primary">auto_graph</span>
+<span>Golden Cross Confirmed (SMA20 > SMA50)</span>
+</div>
+</div>
+<!-- Tile 3: Quantitative Risk Profile -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-container p-space-md shadow-md">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Quantitative Risk Index</span>
+<span class="font-label-caps text-label-caps px-space-xs py-0.5 rounded bg-surface-container-high text-secondary">LOW-MED</span>
+</div>
+<div class="my-space-sm flex items-center justify-between">
+<div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg font-semibold text-secondary">11.3</span>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">/ 100</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Institutional Value-at-Risk</p>
+</div>
+<!-- Risk Semicircle SVG Arc Gauge -->
+<div class="relative w-20 h-10 flex items-end justify-center overflow-hidden">
+<svg class="w-20 h-20 -rotate-180" viewbox="0 0 100 100">
+<circle class="text-surface-container-highest" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="125 125" stroke-dashoffset="0" stroke-width="8"></circle>
+<circle class="text-secondary" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="125 125" stroke-dashoffset="110" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<span class="absolute bottom-0 font-data-mono-sm text-data-mono-sm text-secondary font-semibold">11.3</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+<span>Vol 30D: <strong class="text-on-surface">14.2%</strong></span>
+<span>Max DD: <strong class="text-tertiary">-8.4%</strong></span>
+</div>
+</div>
+<!-- Tile 4: Groundedness & Veracity -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-container p-space-md shadow-md">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Groundedness Score</span>
+<span class="font-label-caps text-label-caps px-space-xs py-0.5 rounded bg-tertiary/15 text-tertiary font-bold">EXEMPLARY</span>
+</div>
+<div class="my-space-sm flex items-center justify-between">
+<div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg font-semibold text-tertiary">95.5</span>
+<span class="font-data-mono-sm text-data-mono-sm text-on-surface-variant">/ 100</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Zero Hallucination Audit</p>
+</div>
+<div class="flex flex-col items-end gap-1 font-data-mono-sm text-data-mono-sm">
+<div class="flex items-center gap-1 text-on-surface">
+<span class="text-on-surface-variant">Match:</span>
+<span class="text-tertiary">100%</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface">
+<span class="text-on-surface-variant">Consist:</span>
+<span class="text-primary">90%</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-tertiary">verified</span>
+<span>NSE Filings + MCA Ledger Reconciled</span>
+</div>
+</div>
+</section>
+<!-- ================= CHARTING ENGINE & MULTI-AGENT ORCHESTRATOR SPLIT ================= -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT 8-COL: ADVANCED TECHNICAL CHART CANVAS -->
+<div class="xl:col-span-8 flex flex-col rounded-xl bg-surface-container p-space-lg shadow-xl">
+<!-- Toolbar Header -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-md">
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-1 bg-surface-container-low px-space-xs py-1 rounded">
+<button class="px-space-xs py-0.5 rounded bg-surface-container-high text-on-surface font-label-caps text-label-caps uppercase" type="button">Candles</button>
+<button class="px-space-xs py-0.5 rounded text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps uppercase" type="button">Area</button>
+<button class="px-space-xs py-0.5 rounded text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps uppercase" type="button">Heikin-Ashi</button>
+</div>
+<!-- Indicator Pill Toggles -->
+<div class="flex items-center gap-1">
+<button class="flex items-center gap-1 px-space-xs py-1 rounded bg-primary/10 text-primary font-data-mono-sm text-data-mono-sm" type="button">
+<span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+              SMA 20 (₹2,444.68)
+            </button>
+<button class="flex items-center gap-1 px-space-xs py-1 rounded bg-secondary-container/20 text-secondary font-data-mono-sm text-data-mono-sm" type="button">
+<span class="h-1.5 w-1.5 rounded-full bg-secondary"></span>
+              SMA 50 (₹2,279.99)
+            </button>
+<button class="hidden sm:flex items-center gap-1 px-space-xs py-1 rounded bg-surface-container-low text-on-surface-variant hover:text-on-surface font-data-mono-sm text-data-mono-sm" type="button">
+              + Bollinger (20,2)
+            </button>
+</div>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-data-mono-sm text-data-mono-sm">
+<button class="p-1 rounded hover:bg-surface-container-high hover:text-on-surface" title="Toggle Log Scale" type="button">LOG</button>
+<button class="p-1 rounded hover:bg-surface-container-high hover:text-on-surface" title="Indicators Gallery" type="button">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</button>
+<button class="p-1 rounded hover:bg-surface-container-high hover:text-on-surface" title="Fullscreen Expansion" type="button">
+<span class="material-symbols-outlined text-[18px]">fullscreen</span>
+</button>
+</div>
+</div>
+<!-- Live Crosshair Readout Bar -->
+<div class="flex flex-wrap items-center gap-x-space-md gap-y-1 py-1.5 px-space-sm rounded bg-surface-container-lowest font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+<span class="text-on-surface font-semibold">TCS.NS (D)</span>
+<span>DATE: <strong class="text-on-surface">OCT 24, 2024</strong></span>
+<span>O: <strong class="text-on-surface">2,450.00</strong></span>
+<span>H: <strong class="text-tertiary">2,478.00</strong></span>
+<span>L: <strong class="text-error">2,445.00</strong></span>
+<span>C: <strong class="text-primary">2,472.40</strong></span>
+<span>VOL: <strong class="text-secondary">4.82M</strong></span>
+<span class="ml-auto text-tertiary">+1.57%</span>
+</div>
+<!-- High-Precision SVG Chart (Price Area + Technical Moving Averages + Volume Sub-Chart) -->
+<div class="relative w-full h-80 sm:h-96 mt-space-sm select-none">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 800 360">
+<defs>
+<!-- Area Gradient Fill -->
+<lineargradient id="tcs-price-grad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4cd7f6" stop-opacity="0.32"></stop>
+<stop offset="50%" stop-color="#4cd7f6" stop-opacity="0.08"></stop>
+<stop offset="100%" stop-color="#4cd7f6" stop-opacity="0.00"></stop>
+</lineargradient>
+<!-- Horizontal Grid Pattern -->
+<lineargradient id="vol-bull-grad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4edea3" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#4edea3" stop-opacity="0.2"></stop>
+</lineargradient>
+<lineargradient id="vol-bear-grad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#ffb4ab" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#ffb4ab" stop-opacity="0.2"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal Price Grid Lines -->
+<g class="text-surface-container-highest" stroke="currentColor" stroke-dasharray="2 4" stroke-width="1">
+<line x1="0" x2="800" y1="40" y2="40"></line>
+<line x1="0" x2="800" y1="100" y2="100"></line>
+<line x1="0" x2="800" y1="160" y2="160"></line>
+<line x1="0" x2="800" y1="220" y2="220"></line>
+<line x1="0" x2="800" y1="280" y2="280"></line>
+</g>
+<!-- Price Scale Labels Right-Aligned -->
+<g class="font-data-mono-sm text-[10px] fill-outline select-none">
+<text x="755" y="44">₹2,650</text>
+<text x="755" y="104">₹2,500</text>
+<text x="755" y="164">₹2,380</text>
+<text x="755" y="224">₹2,250</text>
+<text x="755" y="284">₹2,150</text>
+</g>
+<!-- 50-Day Moving Average Line (Amber / Sky Secondary Dash) -->
+<path d="M 0 260 C 120 255, 240 248, 360 220 C 480 195, 600 170, 800 148" fill="none" opacity="0.85" stroke="#7bd0ff" stroke-dasharray="5 4" stroke-width="2"></path>
+<!-- 20-Day Moving Average Line (Cyan Primary) -->
+<path d="M 0 250 C 130 238, 250 205, 380 180 C 500 150, 620 120, 800 110" fill="none" stroke="#4cd7f6" stroke-width="2.5"></path>
+<!-- 6-Month Candlestick / Price Area Shape -->
+<path d="M 0 270 
+                   C 70 262, 110 275, 160 245 
+                   C 210 215, 260 228, 320 200 
+                   C 380 172, 430 192, 490 155 
+                   C 540 120, 610 145, 680 110 
+                   C 730 85, 770 102, 800 95 
+                   L 800 290 L 0 290 Z" fill="url(#tcs-price-grad)"></path>
+<!-- Primary Price Vector Line -->
+<path d="M 0 270 
+                   C 70 262, 110 275, 160 245 
+                   C 210 215, 260 228, 320 200 
+                   C 380 172, 430 192, 490 155 
+                   C 540 120, 610 145, 680 110 
+                   C 730 85, 770 102, 800 95" fill="none" stroke="#4cd7f6" stroke-width="3"></path>
+<!-- Glowing Active Execution Endpoint Dot -->
+<circle class="animate-ping" cx="800" cy="95" fill="#4cd7f6" opacity="0.6" r="5"></circle>
+<circle cx="800" cy="95" fill="#4cd7f6" r="4"></circle>
+<circle cx="800" cy="95" fill="#0f131c" r="2"></circle>
+<!-- Volume Sub-Histogram (Y: 290 to 350) -->
+<g>
+<!-- May -->
+<rect fill="url(#vol-bear-grad)" height="25" rx="1" width="10" x="20" y="325"></rect>
+<rect fill="url(#vol-bull-grad)" height="32" rx="1" width="10" x="45" y="318"></rect>
+<rect fill="url(#vol-bear-grad)" height="20" rx="1" width="10" x="70" y="330"></rect>
+<rect fill="url(#vol-bull-grad)" height="40" rx="1" width="10" x="95" y="310"></rect>
+<!-- June -->
+<rect fill="url(#vol-bear-grad)" height="28" rx="1" width="10" x="135" y="322"></rect>
+<rect fill="url(#vol-bull-grad)" height="50" rx="1" width="10" x="160" y="300"></rect>
+<rect fill="url(#vol-bull-grad)" height="35" rx="1" width="10" x="185" y="315"></rect>
+<rect fill="url(#vol-bear-grad)" height="22" rx="1" width="10" x="210" y="328"></rect>
+<!-- July -->
+<rect fill="url(#vol-bull-grad)" height="45" rx="1" width="10" x="250" y="305"></rect>
+<rect fill="url(#vol-bull-grad)" height="55" rx="1" width="10" x="275" y="295"></rect>
+<rect fill="url(#vol-bear-grad)" height="30" rx="1" width="10" x="300" y="320"></rect>
+<rect fill="url(#vol-bull-grad)" height="40" rx="1" width="10" x="325" y="310"></rect>
+<!-- Aug -->
+<rect fill="url(#vol-bull-grad)" height="50" rx="1" width="10" x="375" y="300"></rect>
+<rect fill="url(#vol-bear-grad)" height="32" rx="1" width="10" x="400" y="318"></rect>
+<rect fill="url(#vol-bull-grad)" height="58" rx="1" width="10" x="425" y="292"></rect>
+<rect fill="url(#vol-bear-grad)" height="38" rx="1" width="10" x="450" y="312"></rect>
+<!-- Sep -->
+<rect fill="url(#vol-bull-grad)" height="42" rx="1" width="10" x="500" y="308"></rect>
+<rect fill="url(#vol-bull-grad)" height="50" rx="1" width="10" x="525" y="300"></rect>
+<rect fill="url(#vol-bear-grad)" height="28" rx="1" width="10" x="550" y="322"></rect>
+<rect fill="url(#vol-bull-grad)" height="60" rx="1" width="10" x="575" y="290"></rect>
+<!-- Oct (Surge Volume) -->
+<rect fill="url(#vol-bull-grad)" height="52" rx="1" width="10" x="625" y="298"></rect>
+<rect fill="url(#vol-bull-grad)" height="65" rx="1" width="10" x="650" y="285"></rect>
+<rect fill="url(#vol-bear-grad)" height="38" rx="1" width="10" x="675" y="312"></rect>
+<rect fill="url(#vol-bull-grad)" height="70" rx="1" width="10" x="700" y="280"></rect>
+<rect fill="url(#vol-bull-grad)" height="75" rx="1" width="10" x="725" y="275"></rect>
+</g>
+<!-- Time Horizon Bottom X-Axis Axis Points -->
+<g class="font-data-mono-sm text-[10px] fill-outline select-none">
+<text x="30" y="358">MAY 24</text>
+<text x="170" y="358">JUN 24</text>
+<text x="310" y="358">JUL 24</text>
+<text x="450" y="358">AUG 24</text>
+<text x="590" y="358">SEP 24</text>
+<text x="730" y="358">OCT 24</text>
+</g>
+</svg>
+</div>
+<!-- Indicator Legend & Quick Metrics Strip -->
+<div class="mt-space-md pt-space-sm flex flex-wrap items-center justify-between gap-space-sm bg-surface-container-low p-space-sm rounded-lg font-data-mono-sm text-data-mono-sm">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1.5">
+<span class="h-2 w-2 rounded-full bg-primary"></span>
+<span class="text-on-surface-variant">SMA-20:</span>
+<span class="text-on-surface font-semibold">₹2,444.68</span>
+<span class="text-tertiary">(+1.1%)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="h-2 w-2 rounded-full bg-secondary"></span>
+<span class="text-on-surface-variant">SMA-50:</span>
+<span class="text-on-surface font-semibold">₹2,279.99</span>
+<span class="text-tertiary">(+8.4%)</span>
+</div>
+<div class="hidden sm:flex items-center gap-1.5">
+<span class="text-on-surface-variant">ATR (14):</span>
+<span class="text-on-surface">36.4</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check</span>
+<span>Golden-Cross Spread Expanding (+7.2%)</span>
+</div>
+</div>
+</div>
+<!-- RIGHT 4-COL: MULTI-AGENT AUTONOMOUS PIPELINE CANVAS -->
+<div class="xl:col-span-4 flex flex-col rounded-xl bg-surface-container p-space-lg shadow-xl">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">account_tree</span>
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Autonomous Multi-Agent Pipeline</h2>
+</div>
+<span class="font-label-caps text-label-caps px-space-xs py-0.5 rounded bg-tertiary-container/20 text-tertiary font-bold">5/5 SYNCHRONIZED</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+        Five autonomous reasoning agents executed sequential validation to eliminate hallucination.
+      </p>
+<!-- Sequential Agent Execution Nodes -->
+<div class="space-y-space-sm relative">
+<!-- Connecting Vertical Rail -->
+<div class="absolute left-4 top-4 bottom-4 w-0.5 bg-surface-container-highest"></div>
+<!-- Agent 1: Data Ingestion Agent -->
+<div class="relative flex items-start gap-space-md rounded-lg bg-surface-container-low p-space-sm hover:bg-surface-container-high transition-colors">
+<div class="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-tertiary/20 text-tertiary ring-4 ring-surface-container">
+<span class="material-symbols-outlined text-[16px]">database</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-body-md font-semibold text-on-surface">1. Data Ingestion Agent</span>
+<span class="font-data-mono-sm text-data-mono-sm text-tertiary">14ms</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+              Parsed 180 trading days tick streams, NSE Level 2 order books, and Tata Consultancy FY24 Q2 earnings statement.
+            </p>
+<div class="mt-1 flex items-center gap-1 font-data-mono-sm text-[10px] text-tertiary">
+<span class="material-symbols-outlined text-[12px]">done_all</span>
+<span>180 OHLCV Bars • Zero Gap Anomalies</span>
+</div>
+</div>
+</div>
+<!-- Agent 2: Quantitative Technical Agent -->
+<div class="relative flex items-start gap-space-md rounded-lg bg-surface-container-low p-space-sm hover:bg-surface-container-high transition-colors">
+<div class="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-tertiary/20 text-tertiary ring-4 ring-surface-container">
+<span class="material-symbols-outlined text-[16px]">show_chart</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-body-md font-semibold text-on-surface">2. Quantitative Technical Agent</span>
+<span class="font-data-mono-sm text-data-mono-sm text-tertiary">28ms</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+              Calculated momentum vectors: SMA-20/50 golden divergence, RSI (14) at 51.5 (Accumulation), and Stochastic oscillator (97.1%).
+            </p>
+<div class="mt-1 flex items-center gap-2 font-data-mono-sm text-[10px] text-secondary">
+<span>RSI: 51.5</span>
+<span>•</span>
+<span>MACD: +14.2 Cross</span>
+<span>•</span>
+<span>Mom: 97.1%</span>
+</div>
+</div>
+</div>
+<!-- Agent 3: Actuarial Risk Agent -->
+<div class="relative flex items-start gap-space-md rounded-lg bg-surface-container-low p-space-sm hover:bg-surface-container-high transition-colors">
+<div class="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-tertiary/20 text-tertiary ring-4 ring-surface-container">
+<span class="material-symbols-outlined text-[16px]">security</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-body-md font-semibold text-on-surface">3. Actuarial Risk Agent</span>
+<span class="font-data-mono-sm text-data-mono-sm text-tertiary">21ms</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+              Assessed downside tail exposure. VaR (95% CI) measured at 1.8%, Sharpe 1.84, Beta 0.72 against NIFTY 50 benchmark.
+            </p>
+<div class="mt-1 flex items-center gap-1 font-data-mono-sm text-[10px] text-tertiary">
+<span>Risk: 11.3/100 (Safe Institutional Grade)</span>
+</div>
+</div>
+</div>
+<!-- Agent 4: Veracity & Grounding Agent -->
+<div class="relative flex items-start gap-space-md rounded-lg bg-surface-container-low p-space-sm hover:bg-surface-container-high transition-colors">
+<div class="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary ring-4 ring-surface-container">
+<span class="material-symbols-outlined text-[16px]">fact_check</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-body-md font-semibold text-on-surface">4. Veracity & Grounding Agent</span>
+<span class="font-data-mono-sm text-data-mono-sm text-primary">39ms</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+              Audited synthesis against BSE/NSE regulatory circulars and audited financial statements. No semantic drift detected.
+            </p>
+<div class="mt-1 flex items-center gap-1 font-data-mono-sm text-[10px] text-primary">
+<span>100% Direct Evidence Concordance</span>
+</div>
+</div>
+</div>
+<!-- Agent 5: Lead Synthesis Orchestrator -->
+<div class="relative flex items-start gap-space-md rounded-lg bg-primary-container/10 p-space-sm ring-1 ring-primary/30">
+<div class="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary-container ring-4 ring-surface-container">
+<span class="material-symbols-outlined text-[16px]">psychology</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-body-md font-semibold text-primary">5. Orchestrator Consensus</span>
+<span class="font-label-caps text-label-caps px-space-xs py-0.5 rounded bg-primary/20 text-primary font-bold">SYNTHESIZED</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mt-0.5">
+              Formulated institutional thesis: <strong>ACCUMULATE ON PULLBACKS</strong> to ₹2,440 SMA-20 cushion.
+            </p>
+</div>
+</div>
+</div>
+<!-- Agent Metrics Audit Card -->
+<div class="mt-space-md p-space-sm rounded-lg bg-surface-container-lowest space-y-space-xs font-data-mono-sm text-data-mono-sm">
+<div class="flex justify-between text-on-surface-variant">
+<span>Inference Latency:</span>
+<span class="text-on-surface font-semibold">102ms End-to-End</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Audit Model:</span>
+<span class="text-on-surface font-semibold">Claude 3.5 Sonnet + FinSight RAG-v4</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Context Window Verified:</span>
+<span class="text-tertiary font-semibold">124k Tokens</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= TECHNICAL DEEP-DIVE & GROUNDEDNESS AUDIT DUAL PANELS ================= -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- PANEL A: KEY TECHNICAL INDICATORS & MOMENTUM GAUGES -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-container p-space-lg shadow-xl">
+<div>
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-secondary">tune</span>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Institutional Technical Indicators</h3>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Period: Daily Horizon</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+          High-velocity momentum scan indicates accumulation across large algorithmic blocks.
+        </p>
+<!-- Metric Indicator List -->
+<div class="space-y-space-md">
+<!-- RSI Indicator Row -->
+<div class="space-y-1">
+<div class="flex justify-between items-baseline font-data-mono-sm text-data-mono-sm">
+<span class="text-on-surface font-medium">Relative Strength Index (RSI 14)</span>
+<span class="text-tertiary font-semibold">51.5 (Neutral-Accumulation)</span>
+</div>
+<!-- RSI Segmented Track -->
+<div class="relative h-2 w-full rounded bg-surface-container-lowest overflow-hidden">
+<div class="absolute left-[30%] right-[30%] top-0 bottom-0 bg-surface-container-high" title="Healthy 30-70 Corridor"></div>
+<div class="absolute left-0 top-0 bottom-0 bg-primary" style="width: 51.5%;"></div>
+</div>
+<div class="flex justify-between font-data-mono-sm text-[10px] text-on-surface-variant">
+<span>0 (Oversold < 30)</span>
+<span class="text-secondary">Corridor: 30 – 70</span>
+<span>100 (Overbought > 70)</span>
+</div>
+</div>
+<!-- Momentum Strength Row -->
+<div class="space-y-1">
+<div class="flex justify-between items-baseline font-data-mono-sm text-data-mono-sm">
+<span class="text-on-surface font-medium">Buying Velocity / Stochastic Momentum</span>
+<span class="text-tertiary font-semibold">97.1% (Strong Impulsive)</span>
+</div>
+<div class="relative h-2 w-full rounded bg-surface-container-lowest overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-secondary to-tertiary" style="width: 97.1%;"></div>
+</div>
+</div>
+<!-- Indicator Values Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-space-sm pt-space-xs">
+<div class="p-space-sm rounded bg-surface-container-low">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">SMA 20 Support</span>
+<div class="font-data-mono-md text-data-mono-md font-semibold text-primary mt-0.5">₹2,444.68</div>
+<span class="font-body-sm text-[11px] text-tertiary">Immediate Floor</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container-low">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">SMA 50 Baseline</span>
+<div class="font-data-mono-md text-data-mono-md font-semibold text-secondary mt-0.5">₹2,279.99</div>
+<span class="font-body-sm text-[11px] text-tertiary">Bullish +8.4%</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container-low col-span-2 sm:col-span-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">MACD Hist</span>
+<div class="font-data-mono-md text-data-mono-md font-semibold text-tertiary mt-0.5">+14.2</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Signal Line Cross</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-on-surface-variant font-data-mono-sm text-data-mono-sm">
+<span>Bollinger Width: <strong class="text-on-surface">4.8% (Expansion)</strong></span>
+<span>ATR: <strong class="text-on-surface">₹36.40</strong></span>
+</div>
+</div>
+<!-- PANEL B: GROUNDEDNESS BREAKDOWN & SOURCE AUDIT -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-container p-space-lg shadow-xl">
+<div>
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-tertiary">verified_user</span>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Data Groundedness & Veracity Audit</h3>
+</div>
+<span class="font-label-caps text-label-caps px-space-xs py-0.5 rounded bg-tertiary-container/20 text-tertiary font-bold">100% VERIFIABLE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+          Multi Agent Stock Analysis System guarantees zero hallucinated statistics by performing multi-pass cryptographic hash checks on market feed receipts.
+        </p>
+<!-- The 3 Groundedness Metric Bars -->
+<div class="space-y-space-sm">
+<!-- Metric 1 -->
+<div>
+<div class="flex justify-between font-data-mono-sm text-data-mono-sm mb-1">
+<span class="text-on-surface">1. Data Match Accuracy</span>
+<span class="text-tertiary font-semibold">100.0% Perfect Citation</span>
+</div>
+<div class="h-2 w-full rounded bg-surface-container-lowest overflow-hidden">
+<div class="h-full bg-tertiary rounded" style="width: 100%;"></div>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant mt-0.5 block">Every price point, ratio, and range directly mapped to NSE and MCA filings.</span>
+</div>
+<!-- Metric 2 -->
+<div>
+<div class="flex justify-between font-data-mono-sm text-data-mono-sm mb-1">
+<span class="text-on-surface">2. Temporal & Statement Consistency</span>
+<span class="text-primary font-semibold">90.0% High Fidelity</span>
+</div>
+<div class="h-2 w-full rounded bg-surface-container-lowest overflow-hidden">
+<div class="h-full bg-primary rounded" style="width: 90%;"></div>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant mt-0.5 block">Reconciled cross-period EBIT margin projections with FY24 forward disclosures.</span>
+</div>
+<!-- Metric 3 -->
+<div>
+<div class="flex justify-between font-data-mono-sm text-data-mono-sm mb-1">
+<span class="text-on-surface">3. Tick Freshness</span>
+<span class="text-secondary font-semibold">95.0% Sub-Second Ingest</span>
+</div>
+<div class="h-2 w-full rounded bg-surface-container-lowest overflow-hidden">
+<div class="h-full bg-secondary rounded" style="width: 95%;"></div>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant mt-0.5 block">Live millisecond websocket broadcast directly from National Stock Exchange.</span>
+</div>
+</div>
+</div>
+<!-- Expandable Source Transparency Disclosure -->
+<details class="mt-space-md rounded-lg bg-surface-container-low p-space-sm text-on-surface group">
+<summary class="flex items-center justify-between cursor-pointer list-none font-body-sm text-body-sm font-medium">
+<span class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[16px]">info</span>
+            How was this analysis validated?
+          </span>
+<span class="material-symbols-outlined text-[16px] text-outline transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pt-space-sm space-y-1 font-data-mono-sm text-[11px] text-on-surface-variant">
+<p>• Primary Price Source: NSE Direct Multicast Feed (Tick ID: #NSE-TCS-20241024-88492)</p>
+<p>• Balance Sheet & Cash Flow Source: SEBI Ind-AS Audited Submissions (MCA 21 Portal)</p>
+<p>• Consensus Estimate Model: FactSet Consolidated Earnings Projection (Q3 FY25 Consensus)</p>
+</div>
+</details>
+</div>
+</section>
+<!-- ================= INSTITUTIONAL RESEARCH MEMO & MULTI-AGENT SYNTHESIS ================= -->
+<section class="rounded-xl bg-surface-container p-space-lg shadow-xl space-y-space-lg">
+<div class="flex flex-wrap items-center justify-between gap-space-md pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="h-10 w-10 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">article</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md font-semibold text-on-surface">Institutional Research Memo & Decision Matrix</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Synthesized by FinSight Multi-Agent Consensus • Grounded to Market Tick</p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-space-xs">
+<button class="flex items-center gap-1 px-space-sm py-1.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-sm text-body-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+<span>Copy Memo</span>
+</button>
+<button class="flex items-center gap-1 px-space-sm py-1.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-sm text-body-sm transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>Download PDF</span>
+</button>
+<button class="flex items-center gap-1 px-space-sm py-1.5 rounded bg-primary text-on-primary-fixed font-body-sm text-body-sm font-semibold hover:bg-secondary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">send</span>
+<span>Share with IC</span>
+</button>
+</div>
+</div>
+<!-- 4 Structured Thesis Compartments -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Box 1: Executive Summary -->
+<div class="rounded-lg bg-surface-container-low p-space-md flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-space-xs text-primary mb-space-xs">
+<span class="material-symbols-outlined text-[18px]">summarize</span>
+<h4 class="font-headline-sm text-headline-sm font-semibold">1. Executive Summary</h4>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            Tata Consultancy Services (TCS.NS) continues to demonstrate defensive cash generation and accelerating multi-year deal wins across BFSI and UK healthcare cloud migrations. With a resilient order book of <strong class="text-tertiary">₹102,400 Cr (TCV)</strong> and consistent operating margins above 25.2%, the asset is positioned favorably in late-cycle macro conditions.
+          </p>
+</div>
+<div class="mt-space-sm pt-space-xs font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+          Status: <strong class="text-tertiary">Compelling Blue-Chip Core Holding</strong>
+</div>
+</div>
+<!-- Box 2: Technical & Momentum Thesis -->
+<div class="rounded-lg bg-surface-container-low p-space-md flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-space-xs text-secondary mb-space-xs">
+<span class="material-symbols-outlined text-[18px]">candlestick_chart</span>
+<h4 class="font-headline-sm text-headline-sm font-semibold">2. Technical & Momentum Thesis</h4>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+            The ongoing recovery from the ₹2,150.00 summer baseline has established higher swing lows. The 20-day SMA (<span class="font-data-mono-sm text-primary">₹2,444.68</span>) has created an active dynamic support band above the ascending 50-day SMA (<span class="font-data-mono-sm text-secondary">₹2,279.99</span>). RSI at 51.5 provides ample headroom prior to reaching overbought thresholds (70+).
+          </p>
+</div>
+<div class="mt-space-sm pt-space-xs font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+          Structural Pattern: <strong class="text-secondary">Ascending Channel Breakout</strong>
+</div>
+</div>
+<!-- Box 3: Positive Catalysts -->
+<div class="rounded-lg bg-surface-container-low p-space-md flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-space-xs text-tertiary mb-space-xs">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+<h4 class="font-headline-sm text-headline-sm font-semibold">3. Catalysts & Upward Drivers</h4>
+</div>
+<ul class="space-y-1.5 font-body-md text-body-md text-on-surface">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary shrink-0 mt-0.5">check_circle</span>
+<span><strong>BFSI Rebound:</strong> 14% YoY revival in North American banking digital transformation projects.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary shrink-0 mt-0.5">check_circle</span>
+<span><strong>GenAI Pipeline:</strong> TCS AI WisdomNext bookings crossed $1.5B in active pipeline engagements.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-tertiary shrink-0 mt-0.5">check_circle</span>
+<span><strong>Attrition Moderation:</strong> LTM IT attrition dropped to an industry-best 12.1%.</span>
+</li>
+</ul>
+</div>
+<div class="mt-space-sm pt-space-xs font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+          Confidence Level: <strong class="text-tertiary">High (88.4%)</strong>
+</div>
+</div>
+<!-- Box 4: Downside Risks & Invalidation -->
+<div class="rounded-lg bg-surface-container-low p-space-md flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-space-xs text-error mb-space-xs">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<h4 class="font-headline-sm text-headline-sm font-semibold">4. Downside Risks & Invalidation</h4>
+</div>
+<ul class="space-y-1.5 font-body-md text-body-md text-on-surface">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0 mt-0.5">error</span>
+<span><strong>FX Volatility:</strong> USD/INR swings could impact net realized realization margins.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0 mt-0.5">error</span>
+<span><strong>Discretionary Spend Delays:</strong> Extended European client procurement review cycles.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0 mt-0.5">error</span>
+<span><strong>Stop-Loss Invalidation:</strong> Daily close below <strong class="font-data-mono-sm text-error">₹2,340.00</strong> invalidates bullish stance.</span>
+</li>
+</ul>
+</div>
+<div class="mt-space-sm pt-space-xs font-data-mono-sm text-data-mono-sm text-on-surface-variant">
+          Risk Index: <strong class="text-error">11.3 / 100 (Contained)</strong>
+</div>
+</div>
+</div>
+<!-- Institutional Bottom Action Matrix Card -->
+<div class="rounded-xl bg-gradient-to-r from-surface-container-low via-surface-container to-surface-container-low p-space-md flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tertiary/20 text-tertiary">
+<span class="material-symbols-outlined text-[28px]">trending_up</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Orchestrator Consensus Allocation</span>
+<div class="font-headline-md text-headline-md font-semibold text-on-surface flex items-center gap-2">
+<span>ACCUMULATE ON PULLBACKS</span>
+<span class="font-data-mono-sm text-data-mono-sm px-2 py-0.5 rounded bg-tertiary-container/20 text-tertiary">Conviction: 88.4%</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Target Range: ₹2,620.00 – ₹2,710.00 | Horizon: 3–6 Months</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="px-space-md py-2 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface font-body-sm text-body-sm font-semibold transition-colors" type="button">
+          Add to High-Conviction List
+        </button>
+<button class="px-space-md py-2 rounded bg-primary text-on-primary-fixed font-body-sm text-body-sm font-semibold hover:bg-secondary transition-colors shadow-md" type="button">
+          Execute Simulated Order
+        </button>
+</div>
+</div>
+</section>
+</div>
+<script>
+  // Re-run AI Analysis interactive state micro-interaction
+  document.getElementById('rerun-btn')?.addEventListener('click', function() {
+    const icon = document.getElementById('rerun-icon');
+    if (!icon) return;
+    icon.classList.add('animate-spin');
+    const btn = this;
+    btn.disabled = true;
+    btn.classList.add('opacity-75');
+
+    setTimeout(() => {
+      icon.classList.remove('animate-spin');
+      btn.disabled = false;
+      btn.classList.remove('opacity-75');
+    }, 1200);
+  });
+</script></main></div></body></html>
